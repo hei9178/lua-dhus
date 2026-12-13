@@ -1,0 +1,418 @@
+-- ==========================================
+-- 🐳 小黑脚本专属卡密验证门神
+-- ==========================================
+local CoreGui = game:GetService("CoreGui")
+local player = game:GetService("Players").LocalPlayer
+local VALID_KEY = "xiaoheinb6669178"
+
+-- 清理旧界面
+if CoreGui:FindFirstChild("KeySystemUI") then CoreGui.KeySystemUI:Destroy() end
+if CoreGui:FindFirstChild("Frosty") then CoreGui.Frosty:Destroy() end
+
+-- 1. 创建卡密验证界面
+local KeyUI = Instance.new("ScreenGui")
+KeyUI.Name = "KeySystemUI"
+KeyUI.ResetOnSpawn = false
+KeyUI.Parent = CoreGui
+
+local MainBox = Instance.new("Frame")
+MainBox.Size = UDim2.new(0, 320, 0, 220)
+MainBox.Position = UDim2.new(0.5, 0, 0.5, 0)
+MainBox.AnchorPoint = Vector2.new(0.5, 0.5)
+MainBox.BackgroundColor3 = Color3.fromRGB(15, 15, 20)
+MainBox.BorderSizePixel = 0
+MainBox.Parent = KeyUI
+Instance.new("UICorner", MainBox).CornerRadius = UDim.new(0, 10)
+
+local Stroke = Instance.new("UIStroke", MainBox)
+Stroke.Color = Color3.fromRGB(0, 150, 255)
+Stroke.Thickness = 2
+
+local Title = Instance.new("TextLabel")
+Title.Size = UDim2.new(1, 0, 0, 50)
+Title.BackgroundTransparency = 1
+Title.Text = "🔒 小黑脚本验证系统"
+Title.TextColor3 = Color3.fromRGB(255, 255, 255)
+Title.Font = Enum.Font.GothamBold
+Title.TextSize = 20
+Title.Parent = MainBox
+
+local Input = Instance.new("TextBox")
+Input.Size = UDim2.new(0.8, 0, 0, 40)
+Input.Position = UDim2.new(0.1, 0, 0, 60)
+Input.BackgroundColor3 = Color3.fromRGB(30, 30, 35)
+Input.PlaceholderText = "请输入专属卡密..."
+Input.Text = ""
+Input.TextColor3 = Color3.fromRGB(255, 255, 255)
+Input.Font = Enum.Font.Gotham
+Input.TextSize = 14
+Input.Parent = MainBox
+Instance.new("UICorner", Input).CornerRadius = UDim.new(0, 6)
+
+local VerifyBtn = Instance.new("TextButton")
+VerifyBtn.Size = UDim2.new(0.8, 0, 0, 40)
+VerifyBtn.Position = UDim2.new(0.1, 0, 0, 120)
+VerifyBtn.BackgroundColor3 = Color3.fromRGB(0, 150, 255)
+VerifyBtn.Text = "验证并启动"
+VerifyBtn.TextColor3 = Color3.fromRGB(255, 255, 255)
+VerifyBtn.Font = Enum.Font.GothamBold
+VerifyBtn.TextSize = 15
+VerifyBtn.Parent = MainBox
+Instance.new("UICorner", VerifyBtn).CornerRadius = UDim.new(0, 6)
+
+local Status = Instance.new("TextLabel")
+Status.Size = UDim2.new(1, 0, 0, 20)
+Status.Position = UDim2.new(0, 0, 0, 180)
+Status.BackgroundTransparency = 1
+Status.Text = ""
+Status.TextColor3 = Color3.fromRGB(255, 100, 100)
+Status.Font = Enum.Font.GothamBold
+Status.TextSize = 13
+Status.Parent = MainBox
+
+-- 2. 核心执行函数（如果你卡密对了，才执行这里面的一千行代码）
+local function LoadMainScript()
+    local CoreGui = game:GetService("StarterGui")
+    CoreGui:SetCore("SendNotification", {
+        Title = "白名单认证成功",
+        Text = "玩家:"..player.Name.."，祝你玩的开心，嘿嘿",
+        Duration = 10,
+    })
+
+    repeat task.wait() until game:IsLoaded()
+
+    -- ==========================================
+    -- 本地化 Frosty UI 库
+    -- ==========================================
+    local Library = {}
+    function Library:new(title)
+        local Window = {}
+        local CoreGui = game:GetService("CoreGui")
+        if CoreGui:FindFirstChild("Frosty") then CoreGui.Frosty:Destroy() end
+        
+        local ScreenGui = Instance.new("ScreenGui")
+        ScreenGui.Name = "Frosty"
+        ScreenGui.ResetOnSpawn = false
+        ScreenGui.Parent = CoreGui
+        
+        local Main = Instance.new("Frame")
+        Main.Name = "Main"
+        Main.Size = UDim2.new(0, 500, 0, 300)
+        Main.Position = UDim2.new(0.5, 0, 0.5, 0)
+        Main.AnchorPoint = Vector2.new(0.5, 0.5)
+        Main.BackgroundColor3 = Color3.fromRGB(20, 20, 25)
+        Main.BorderSizePixel = 0
+        Main.ClipsDescendants = true
+        Main.Parent = ScreenGui
+        Instance.new("UICorner", Main).CornerRadius = UDim.new(0, 8)
+        local Stroke = Instance.new("UIStroke", Main); Stroke.Color = Color3.fromRGB(60, 60, 70); Stroke.Thickness = 1.5
+        
+        local Topbar = Instance.new("Frame")
+        Topbar.Size = UDim2.new(1, 0, 0, 30)
+        Topbar.BackgroundColor3 = Color3.fromRGB(25, 25, 30)
+        Topbar.Parent = Main
+        Instance.new("UICorner", Topbar).CornerRadius = UDim.new(0, 8)
+        
+        local TitleLabel = Instance.new("TextLabel")
+        TitleLabel.Size = UDim2.new(1, -60, 1, 0)
+        TitleLabel.Position = UDim2.new(0, 15, 0, 0)
+        TitleLabel.Text = title
+        TitleLabel.TextColor3 = Color3.fromRGB(255, 255, 255)
+        TitleLabel.Font = Enum.Font.GothamBold
+        TitleLabel.TextSize = 13
+        TitleLabel.TextXAlignment = Enum.TextXAlignment.Left
+        TitleLabel.BackgroundTransparency = 1
+        TitleLabel.Parent = Topbar
+        
+        local CloseBtn = Instance.new("TextButton")
+        CloseBtn.Size = UDim2.new(0, 30, 0, 30)
+        CloseBtn.Position = UDim2.new(1, -30, 0, 0)
+        CloseBtn.Text = "X"
+        CloseBtn.TextColor3 = Color3.fromRGB(255, 100, 100)
+        CloseBtn.Font = Enum.Font.GothamBold
+        CloseBtn.TextSize = 14
+        CloseBtn.BackgroundTransparency = 1
+        CloseBtn.Parent = Topbar
+        
+        local OpenBtn = Instance.new("TextButton")
+        OpenBtn.Size = UDim2.new(0, 45, 0, 45)
+        OpenBtn.Position = UDim2.new(0, 20, 0, 100)
+        OpenBtn.BackgroundColor3 = Color3.fromRGB(0, 150, 255)
+        OpenBtn.Text = "黑"
+        OpenBtn.TextColor3 = Color3.fromRGB(255, 255, 255)
+        OpenBtn.Font = Enum.Font.GothamBold
+        OpenBtn.TextSize = 18
+        OpenBtn.Visible = false
+        OpenBtn.Active = true
+        OpenBtn.Draggable = true
+        OpenBtn.Parent = ScreenGui
+        Instance.new("UICorner", OpenBtn).CornerRadius = UDim.new(1, 0)
+        
+        local function ToggleUI() Main.Visible = not Main.Visible; OpenBtn.Visible = not Main.Visible end
+        CloseBtn.MouseButton1Click:Connect(ToggleUI)
+        OpenBtn.MouseButton1Click:Connect(ToggleUI)
+        game:GetService("UserInputService").InputBegan:Connect(function(input, gpe)
+            if not gpe and input.KeyCode == Enum.KeyCode.RightShift then ToggleUI() end
+        end)
+
+        local dragging, dragInput, dragStart, startPos
+        Topbar.InputBegan:Connect(function(input)
+            if input.UserInputType == Enum.UserInputType.MouseButton1 or input.UserInputType == Enum.UserInputType.Touch then
+                dragging = true; dragStart = input.Position; startPos = Main.Position
+            end
+        end)
+        Topbar.InputChanged:Connect(function(input)
+            if input.UserInputType == Enum.UserInputType.MouseMovement or input.UserInputType == Enum.UserInputType.Touch then dragInput = input end
+        end)
+        game:GetService("UserInputService").InputChanged:Connect(function(input)
+            if input == dragInput and dragging then
+                local delta = input.Position - dragStart
+                Main.Position = UDim2.new(startPos.X.Scale, startPos.X.Offset + delta.X, startPos.Y.Scale, startPos.Y.Offset + delta.Y)
+            end
+        end)
+        game:GetService("UserInputService").InputEnded:Connect(function(input)
+            if input.UserInputType == Enum.UserInputType.MouseButton1 or input.UserInputType == Enum.UserInputType.Touch then dragging = false end
+        end)
+
+        local TabList = Instance.new("Frame"); TabList.Size = UDim2.new(0, 120, 1, -40); TabList.Position = UDim2.new(0, 10, 0, 35); TabList.BackgroundTransparency = 1; TabList.Parent = Main
+        local TabLayout = Instance.new("UIListLayout", TabList); TabLayout.SortOrder = Enum.SortOrder.LayoutOrder; TabLayout.Padding = UDim.new(0, 5)
+        local ContentArea = Instance.new("ScrollingFrame"); ContentArea.Size = UDim2.new(1, -140, 1, -40); ContentArea.Position = UDim2.new(0, 130, 0, 35); ContentArea.BackgroundTransparency = 1; ContentArea.ScrollBarThickness = 2; ContentArea.ScrollBarImageColor3 = Color3.fromRGB(80, 80, 90); ContentArea.Parent = Main
+        local ContentLayout = Instance.new("UIListLayout", ContentArea); ContentLayout.SortOrder = Enum.SortOrder.LayoutOrder; ContentLayout.Padding = UDim.new(0, 8)
+
+        local firstTab = true
+        local pages = {}
+        
+        function Window:Tab(name, icon)
+            local Tab = {}
+            local Btn = Instance.new("TextButton")
+            Btn.Size = UDim2.new(1, 0, 0, 30)
+            Btn.BackgroundColor3 = Color3.fromRGB(30, 30, 35)
+            Btn.Text = "  " .. name
+            Btn.TextColor3 = Color3.fromRGB(200, 200, 200)
+            Btn.Font = Enum.Font.GothamBold; Btn.TextSize = 12; Btn.TextXAlignment = Enum.TextXAlignment.Left; Btn.Parent = TabList
+            Instance.new("UICorner", Btn).CornerRadius = UDim.new(0, 6)
+            
+            local Page = Instance.new("Frame"); Page.Size = UDim2.new(1, 0, 0, 0); Page.AutomaticSize = Enum.AutomaticSize.Y; Page.BackgroundTransparency = 1; Page.Visible = false; Page.Parent = ContentArea
+            local PageLayout = Instance.new("UIListLayout", Page); PageLayout.SortOrder = Enum.SortOrder.LayoutOrder; PageLayout.Padding = UDim.new(0, 8)
+            
+            table.insert(pages, {Btn = Btn, Page = Page})
+            Btn.MouseButton1Click:Connect(function()
+                for _, p in pairs(pages) do p.Btn.BackgroundColor3 = Color3.fromRGB(30, 30, 35); p.Btn.TextColor3 = Color3.fromRGB(200, 200, 200); p.Page.Visible = false end
+                Btn.BackgroundColor3 = Color3.fromRGB(45, 45, 55); Btn.TextColor3 = Color3.fromRGB(255, 255, 255); Page.Visible = true
+            end)
+            if firstTab then firstTab = false; Btn.BackgroundColor3 = Color3.fromRGB(45, 45, 55); Btn.TextColor3 = Color3.fromRGB(255, 255, 255); Page.Visible = true end
+            
+            function Tab:section(sectionName, isOpen)
+                local Section = {}
+                local SecFrame = Instance.new("Frame"); SecFrame.Size = UDim2.new(1, 0, 0, 30); SecFrame.BackgroundColor3 = Color3.fromRGB(25, 25, 30); SecFrame.Parent = Page
+                Instance.new("UICorner", SecFrame).CornerRadius = UDim.new(0, 6)
+                local SecTitle = Instance.new("TextLabel"); SecTitle.Size = UDim2.new(1, -20, 0, 30); SecTitle.Position = UDim2.new(0, 10, 0, 0); SecTitle.Text = sectionName; SecTitle.TextColor3 = Color3.fromRGB(255, 255, 255); SecTitle.Font = Enum.Font.GothamBold; SecTitle.TextSize = 12; SecTitle.TextXAlignment = Enum.TextXAlignment.Left; SecTitle.BackgroundTransparency = 1; SecTitle.Parent = SecFrame
+                
+                local Content = Instance.new("Frame"); Content.Size = UDim2.new(1, 0, 0, 0); Content.Position = UDim2.new(0, 0, 0, 30); Content.BackgroundTransparency = 1; Content.Parent = SecFrame
+                local ContentLayout = Instance.new("UIListLayout", Content); ContentLayout.SortOrder = Enum.SortOrder.LayoutOrder; ContentLayout.Padding = UDim.new(0, 5)
+                local Padding = Instance.new("UIPadding", Content); Padding.PaddingTop = UDim.new(0, 5); Padding.PaddingBottom = UDim.new(0, 5); Padding.PaddingLeft = UDim.new(0, 10); Padding.PaddingRight = UDim.new(0, 10)
+                
+                ContentLayout:GetPropertyChangedSignal("AbsoluteContentSize"):Connect(function()
+                    if isOpen then SecFrame.Size = UDim2.new(1, 0, 0, 30 + ContentLayout.AbsoluteContentSize.Y + 10) else SecFrame.Size = UDim2.new(1, 0, 0, 30) end
+                end)
+                SecFrame.Size = UDim2.new(1, 0, 0, 30)
+                
+                function Section:Label(text)
+                    local Lbl = Instance.new("TextLabel"); Lbl.Size = UDim2.new(1, 0, 0, 20); Lbl.Text = text; Lbl.TextColor3 = Color3.fromRGB(180, 180, 180); Lbl.Font = Enum.Font.Gotham; Lbl.TextSize = 11; Lbl.TextXAlignment = Enum.TextXAlignment.Left; Lbl.BackgroundTransparency = 1; Lbl.Parent = Content
+                end
+                function Section:Button(text, callback)
+                    local Btn = Instance.new("TextButton"); Btn.Size = UDim2.new(1, 0, 0, 30); Btn.BackgroundColor3 = Color3.fromRGB(35, 35, 40); Btn.Text = text; Btn.TextColor3 = Color3.fromRGB(255, 255, 255); Btn.Font = Enum.Font.Gotham; Btn.TextSize = 12; Btn.Parent = Content
+                    Instance.new("UICorner", Btn).CornerRadius = UDim.new(0, 6)
+                    Btn.MouseButton1Click:Connect(function() pcall(callback) end)
+                end
+                function Section:Toggle(text, desc, default, callback)
+                    local Frame = Instance.new("Frame"); Frame.Size = UDim2.new(1, 0, 0, 30); Frame.BackgroundTransparency = 1; Frame.Parent = Content
+                    local Title = Instance.new("TextLabel"); Title.Size = UDim2.new(1, -50, 1, 0); Title.Text = text; Title.TextColor3 = Color3.fromRGB(255, 255, 255); Title.Font = Enum.Font.Gotham; Title.TextSize = 12; Title.TextXAlignment = Enum.TextXAlignment.Left; Title.BackgroundTransparency = 1; Title.Parent = Frame
+                    local Btn = Instance.new("TextButton"); Btn.Size = UDim2.new(0, 40, 0, 20); Btn.Position = UDim2.new(1, -40, 0.5, -10); Btn.BackgroundColor3 = default and Color3.fromRGB(0, 150, 255) or Color3.fromRGB(60, 60, 70); Btn.Text = ""; Btn.Parent = Frame
+                    Instance.new("UICorner", Btn).CornerRadius = UDim.new(1, 0)
+                    local Circle = Instance.new("Frame"); Circle.Size = UDim2.new(0, 16, 0, 16); Circle.Position = default and UDim2.new(1, -18, 0.5, -8) or UDim2.new(0, 2, 0.5, -8); Circle.BackgroundColor3 = Color3.fromRGB(255, 255, 255); Circle.Parent = Btn
+                    Instance.new("UICorner", Circle).CornerRadius = UDim.new(1, 0)
+                    local state = default
+                    Btn.MouseButton1Click:Connect(function()
+                        state = not state; Btn.BackgroundColor3 = state and Color3.fromRGB(0, 150, 255) or Color3.fromRGB(60, 60, 70); Circle.Position = state and UDim2.new(1, -18, 0.5, -8) or UDim2.new(0, 2, 0.5, -8); pcall(callback, state)
+                    end)
+                end
+                return Section
+            end
+            return Tab
+        end
+        return Window
+    end
+
+    -- ==========================================
+    -- 小黑专属配置面板 & 插入外卖刷钱功能
+    -- ==========================================
+    local window = Library:new("『xiaohei Script』高级付费版本")
+
+    local shopTab = window:Tab("外卖印钞机", '16060333448')
+    local shopSec = shopTab:section("xiaohei定制刷钱", true)
+    shopSec:Label("作者: 小黑")
+    shopSec:Label("QQ: 3927252238")
+
+    local player = game.Players.LocalPlayer
+    local isAutoAccept, isAutoYellow, isAutoGreen, isRageMode = false, false, false, false
+
+    shopSec:Toggle("自动传黄圈 (取餐)", "", false, function(state) isAutoYellow = state end)
+    shopSec:Toggle("自动传绿圈 (送达)", "", false, function(state) isAutoGreen = state end)
+    shopSec:Toggle("自动后台接单", "", false, function(state) isAutoAccept = state end)
+    shopSec:Toggle("⚡ 狂暴加速模式", "", false, function(state) isRageMode = state end)
+
+    task.spawn(function()
+        while true do
+            local waitTime = isRageMode and 0.05 or 0.5
+            task.wait(waitTime)
+            pcall(function()
+                local char = player.Character
+                local hrp = char and char:FindFirstChild("HumanoidRootPart")
+                if not hrp then return end
+                if isAutoYellow or isAutoGreen then
+                    local yellowPos, greenPos, yellowDist, greenDist = nil, nil, 999999, 999999
+                    for _, obj in pairs(workspace:GetDescendants()) do
+                        if obj:IsA("BillboardGui") then
+                            local textLabel = obj:FindFirstChildOfClass("TextLabel")
+                            local text = textLabel and textLabel.Text or ""
+                            local part = obj.Adornee or obj.Parent
+                            if part and part:IsA("BasePart") then
+                                local dist = (hrp.Position - part.Position).Magnitude
+                                if isAutoYellow and (text == "接" or string.find(text, "接单")) then if dist < yellowDist then yellowDist = dist; yellowPos = part.Position end end
+                                if isAutoGreen and (text == "送" or string.find(text, "送达")) then if dist < greenDist then greenDist = dist; greenPos = part.Position end end
+                            end
+                        end
+                    end
+                    if isAutoGreen and greenPos and greenDist > 4 then
+                        hrp.CFrame = CFrame.new(greenPos + Vector3.new(0, 3, 0)); hrp.Velocity = Vector3.new(0, 0, 0)
+                        if isRageMode then for i = 1, 5 do hrp.CFrame = CFrame.new(greenPos + Vector3.new(0, 3 + math.random(-2, 2), 0)); task.wait(0.01) end
+                        else task.wait(0.8) end
+                    elseif isAutoYellow and yellowPos and yellowDist > 4 then
+                        hrp.CFrame = CFrame.new(yellowPos + Vector3.new(0, 3, 0)); hrp.Velocity = Vector3.new(0, 0, 0)
+                        if not isRageMode then task.wait(0.8) else task.wait(0.05) end
+                    end
+                end
+                if isAutoAccept then
+                    local pg = player:FindFirstChild("PlayerGui")
+                    if pg then
+                        local clicked = false
+                        for _, gui in pairs(pg:GetDescendants()) do
+                            if gui:IsA("GuiButton") and gui.Visible then
+                                local text = ""; if gui:IsA("TextButton") then text = gui.Text end
+                                if text == "" or text == nil then for _, child in pairs(gui:GetDescendants()) do if child:IsA("TextLabel") and child.Text ~= "" then text = child.Text; break end end end
+                                if string.find(text, "接单") then
+                                    pcall(function() firesignal(gui.MouseButton1Click) end); pcall(function() gui:Activate() end); clicked = true; break 
+                                end
+                            end
+                        end
+                        if clicked and not isRageMode then task.wait(1) end
+                    end
+                end
+            end)
+        end
+    end)
+
+    -- ==========================================
+    -- 清理外挂状态的通用函数
+    -- ==========================================
+    local function restoreState()
+        if player.Character and player.Character:FindFirstChild("Humanoid") then
+            player.Character.Humanoid.WalkSpeed = 16
+            player.Character.Humanoid.JumpPower = 50
+            for _, part in pairs(player.Character:GetDescendants()) do
+                if part:IsA("BasePart") then part.CanCollide = true end
+                if part:IsA("BodyVelocity") or part:IsA("BodyGyro") then part:Destroy() end
+            end
+        end
+        for _, effect in pairs(game.Lighting:GetChildren()) do
+            if effect:IsA("ColorCorrectionEffect") or effect:IsA("BloomEffect") then effect:Destroy() end
+        end
+    end
+
+    -- ==========================================
+    -- 原版入口（开关/按钮分类优化）
+    -- ==========================================
+    local creds = window:Tab("使用脚本必看♥",'16060333448')
+    local bin = creds:section("玩家信息",true)
+    bin:Label("你的用户名:"..game.Players.LocalPlayer.Character.Name)
+    bin:Label("你的注入器:"..identifyexecutor())
+    local bin = creds:section("关于的脚本和作者的信息😖",true)
+    bin:Label("主作者:xiaohei，作者QQ3927252238😁合作")
+    local credits = creds:section("关闭",true)
+    credits:Button("彻底关闭脚本",function() game:GetService("CoreGui")["Frosty"]:Destroy() end)
+
+    local creds = window:Tab("通用开关",'16060333448')
+    local credits = creds:section("需要开关的功能 (已修复)",true)
+    credits:Toggle("穿墙", "", false, function(state)
+        if state then loadstring(game:HttpGet("https://github.com/DXuwu/OK/raw/main/clip"))()
+        else restoreState() end
+    end)
+    credits:Toggle("飞行", "", false, function(state)
+        if state then loadstring(game:HttpGet("https://shz.al/~hhhh"))()
+        else restoreState() end
+    end)
+    credits:Toggle("夜视仪", "", false, function(state)
+        if state then _G.OnShop = true loadstring(game:HttpGet('https://raw.githubusercontent.com/DeividComSono/Scripts/main/Scanner.lua'))()
+        else restoreState() end
+    end)
+    credits:Toggle("人物无敌", "", false, function(state)
+        if state then loadstring(game:HttpGet("https://shz.al/~HHHSNNNKIA"))()
+        else restoreState() end
+    end)
+    credits:Toggle("踏空行走", "", false, function(state)
+        if state then loadstring(game:HttpGet('https://raw.githubusercontent.com/GhostPlayer352/Test4/main/Float'))()
+        else restoreState() end
+    end)
+
+    local credits = creds:section("点击执行一次脚本",true)
+    credits:Button("聊天气泡美化这个自制",function() loadstring(game:HttpGet("https://shz.al/~lniNimeihua"))() end)
+    credits:Button("FPS",function() loadstring(game:HttpGet("https://shz.al/~FHHF"))() end)
+    credits:Button("玩家加入游戏提示",function() loadstring(game:HttpGet("https://raw.githubusercontent.com/boyscp/scriscriptsc/main/bbn.lua"))() end)
+    credits:Button("吸人脚本",function() loadstring(game:HttpGet("https://shz.al/~HHAKS"))() end)
+    credits:Button("飞车『小黑』",function() loadstring(game:HttpGet("https://shz.al/~KISJS"))() end)
+    credits:Button("电脑键盘",function() loadstring(game:HttpGet("https://raw.githubusercontent.com/advxzivhsjjdhxhsidifvsh/mobkeyboard/main/main.txt", true))() end)
+
+    local creds = window:Tab("复制大群小群系列",'16060333448')
+    local credits = creds:section("『xiaohei Script』",true)
+    credits:Button("点我复制小黑q号",function() setclipboard("3927252238") end)
+    credits:Button("点我复制小号",function() setclipboard("1320518131") end)
+
+    local creds = window:Tab("力量传奇",'16060333448')
+    local credits = creds:section("自制为云脚本ui",true)
+    credits:Button("新力量传奇修复版",function() loadstring(game:HttpGet("https://shz.al/~ANJSJS"))() end)
+    credits:Button("力量传奇（来源白貓）",function() loadstring(game:HttpGet("https://shz.al/~baimaomeili"))() end)
+
+    local creds = window:Tab("Blox Fruit",'16060333448')
+    local credits = creds:section("『xiaohei Script』",true)
+    credits:Button("BF",function() loadstring(game:HttpGet("https://shz.al/~KAKKKS"))() end)
+    credits:Button("BF『HOHO脚本』链接不一样",function() loadstring(game:HttpGet("https://raw.githubusercontent.com/acsu123/HohoV2/Free/BloxFruitFreeV3.lua"))() end)
+    credits:Button("BF（汉化）",function() loadstring(game:HttpGet("https://raw.githubusercontent.com/XiaoYunCN/Xiao-Yun-UWU/main/%E6%B5%B7%E8%B4%BC%E7%8E%8Bbf.lua", true))() end)
+
+    local creds = window:Tab("DOORS",'16060333448')
+    local credits = creds:section("『xiaohei Script』",true)
+    credits:Button("自制Doors",function() loadstring(game:HttpGet("https://shz.al/yWFF"))() end)
+    credits:Button("最强汉化DOORS",function() loadstring(game:HttpGet("\104\116\116\112\115\58\47\47\112\97\115\116\101\98\105\110\46\99\111\109\47\114\97\119\47\54\53\84\119\84\56\106\97"))() end)
+
+    local creds = window:Tab("HUB合集",'16060333448')
+    local credits = creds:section("HUB脚本",true)
+    credits:Button("EZ-HUB",function() loadstring(game:HttpGet(('https://raw.githubusercontent.com/debug42O/Ez-Industries-Launcher-Data/master/Launcher.lua'),true))() end)
+    credits:Button("VG hub",function() loadstring(game:HttpGet('https://raw.githubusercontent.com/1201for/V.G-Hub/main/V.Ghub'))() end)
+    credits:Button("Owl-Hub『嘿嘿』",function() loadstring(game:HttpGet("https://raw.githubusercontent.com/CriShoux/OwlHub/master/OwlHub.txt"))() end)
+end
+
+-- 3. 点击按钮触发验证
+VerifyBtn.MouseButton1Click:Connect(function()
+    if Input.Text == VALID_KEY then
+        Status.Text = "✅ 卡密正确！正在加载..."
+        Status.TextColor3 = Color3.fromRGB(0, 255, 100)
+        task.wait(1)
+        KeyUI:Destroy() -- 销毁验证界面
+        LoadMainScript() -- 加载主外挂功能
+    else
+        Status.Text = "❌ 卡密错误！请找小黑获取！"
+        Status.TextColor3 = Color3.fromRGB(255, 100, 100)
+        task.wait(2)
+        player:Kick("❌ 卡密错误！你已被踢出！\n请联系小黑获取卡密QQ:3927252238")
+    end
+end)
